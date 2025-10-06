@@ -61,7 +61,7 @@ def extract_dts_type(output_type_yaml_path: str, input_dts_yaml_path: str):
             if isinstance(value, dict):
                 next_type_name = prop.split('@')[0] if '@' in prop else prop
                 if type_name and 'compatible' not in value:
-                    # 不包含 compatible 的节点，type 名称需要从上级节点继承
+                    # Nodes without a compatible property inherit the type name from the parent node
                     next_type_name = f'{type_name}/{next_type_name}'
                 collect_node_types(next_type_name, value)
             else:
@@ -73,7 +73,7 @@ def extract_dts_type(output_type_yaml_path: str, input_dts_yaml_path: str):
         data = yaml.load(file, Loader=yaml.Loader)
         collect_node_types('', data[0])
 
-    # 从 node_type_dict 中删掉所有 value 为 {} 的节点
+    # Remove all nodes where the value is {} from node_type_dict
     for type_name in list(node_type_dict.keys()):
         if not node_type_dict[type_name]:
             del node_type_dict[type_name]

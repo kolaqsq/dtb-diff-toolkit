@@ -9,9 +9,9 @@ yaml.add_constructor('!u8', construct_hex)
 
 class MyRepresenter(yaml.representer.SafeRepresenter):
     def represent_list(self, data):
-        # 检查数组中的所有元素是否都是整数
+        # Check if all elements in the array are integers
         if all(isinstance(item, int) for item in data):
-            # 都是整数，就排成一行
+            # All are integers, format as a single line
             return self.represent_sequence('tag:yaml.org,2002:seq', data, flow_style=True)
         else:
             return self.represent_sequence('tag:yaml.org,2002:seq', data, flow_style=False)
@@ -53,7 +53,7 @@ def resolve_dts_phandle(
 
     def replace_phandle_in_node(type_name, node, node_path):
         prop_type_dict = node_type_dict.get(type_name, {})
-        # 删除 phandle 属性
+        # Remove the phandle property
         if 'phandle' in node:
             del node['phandle']
         for prop, value in node.items():
@@ -65,7 +65,7 @@ def resolve_dts_phandle(
             elif isinstance(value, dict):
                 next_type_name = prop.split('@')[0] if '@' in prop else prop
                 if type_name and 'compatible' not in value:
-                    # 不包含 compatible 的节点，type 名称需要从上级节点继承
+                    # Nodes without a compatible property inherit the type name from the parent node
                     next_type_name = f'{type_name}/{next_type_name}'
                 replace_phandle_in_node(next_type_name, value, f'{node_path}/{prop}')
 
